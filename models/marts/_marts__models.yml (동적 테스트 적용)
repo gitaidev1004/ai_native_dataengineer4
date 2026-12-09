@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: fct_orders
+    tests:
+      - volume_anomaly:
+          date_column: order_date
+          lookback_days: 30
+          z_threshold: 3.0
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+
+  - name: mart_daily_sales
+    tests:
+      - volume_anomaly:
+          date_column: date_key
+          lookback_days: 60      # 주말 패턴을 담으려면 길게
+          z_threshold: 3.5

@@ -1,0 +1,29 @@
+name: Airflow DAG CI
+
+on:
+  pull_request:
+    paths:
+      - 'airflow/dags/**'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Airflow 설치
+        run: pip install "apache-airflow==2.10.4"
+
+      - name: DAG 파싱 검증
+        run: |
+          export AIRFLOW__CORE__DAGS_FOLDER=$PWD/airflow/dags
+          airflow db migrate
+          airflow dags list-import-errors
+          # 오류가 하나라도 있으면 종료 코드가 0이 아니다
+
+      - name: 순환 의존성 검사
+        run: python -m pytest airflow/tests -q

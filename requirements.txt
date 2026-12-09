@@ -1,0 +1,6 @@
+pandas==2.2.3
+numpy==2.2.1
+psycopg2-binary==2.9.10
+dbt-core==1.9.1
+dbt-postgres==1.9.0
+pyarrow==18.1.0
